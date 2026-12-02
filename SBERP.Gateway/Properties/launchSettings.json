@@ -16,6 +16,18 @@
       "dotnetRunMessages": true,
       "applicationUrl": "https://localhost:5200;http://localhost:5201"
     },
+    "https-lan": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Kestrel__Endpoints__Lan__Url": "https://192.168.0.186:5200",
+        "Kestrel__Endpoints__Lan__Certificate__Path": "..\\..\\_DevCerts\\sberp-lan.pem",
+        "Kestrel__Endpoints__Lan__Certificate__KeyPath": "..\\..\\_DevCerts\\sberp-lan-key.pem",
+        "Kestrel__Endpoints__LocalHttps__Url": "https://localhost:5200",
+        "Kestrel__Endpoints__LocalHttp__Url": "http://localhost:5201"
+      },
+      "dotnetRunMessages": true
+    },
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,

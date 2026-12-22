@@ -475,6 +475,25 @@
       }
     },
     {
+      "Key": "User_UpdatePreferredLanguage",
+      "UpstreamPathTemplate": "/gateway/user/updatePreferredLanguage",
+      "UpstreamHttpMethod": [
+        "PUT"
+      ],
+      "DownstreamPathTemplate": "/api/v1/User/updatePreferredLanguage",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 44357
+        }
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
       "Key": "RoleMenu_GetRoleMenusPagingSearch",
       "UpstreamPathTemplate": "/gateway/rolemenu/getAllAppUserRoleMenusPagingWithSearch",
       "UpstreamHttpMethod": [

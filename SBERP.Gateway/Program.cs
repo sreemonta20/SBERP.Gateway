@@ -76,10 +76,10 @@ var jwtKey = builder.Configuration["JwtSettings:Key"];
 var jwtIssuer = builder.Configuration["JwtSettings:Issuer"];
 var jwtAudience = builder.Configuration["JwtSettings:Audience"];
 
-if (string.IsNullOrWhiteSpace(jwtKey))
+if (!LocalSecretsExtensions.IsRealSecret(jwtKey))
     throw new InvalidOperationException(
-        "JwtSettings:Key is missing. Set the Key Vault secret 'JwtSettings--Key' " +
-        "or the JwtSettings:Key fallback in SBERP.Gateway appsettings.json.");
+        "JwtSettings:Key is empty or *****. Set it in Docs\\Secrets\\SBERP.Gateway.json, " +
+        "an environment variable or the Key Vault secret 'JwtSettings--Key'.");
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -96,7 +96,7 @@ builder.Services
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
             IssuerSigningKey =
-                new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+                new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey!)),
             ClockSkew = TimeSpan.Zero
         };
         options.Events = new JwtBearerEvents

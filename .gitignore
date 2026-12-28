@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Real passwords and keys (local only, never commit)
+[Dd]ocs/[Ss]ecrets/

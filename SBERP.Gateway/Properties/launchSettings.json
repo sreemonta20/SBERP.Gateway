@@ -21,8 +21,8 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "Kestrel__Endpoints__Lan__Url": "https://192.168.0.186:5200",
-        "Kestrel__Endpoints__Lan__Certificate__Path": "..\\..\\_DevCerts\\sberp-lan.pem",
-        "Kestrel__Endpoints__Lan__Certificate__KeyPath": "..\\..\\_DevCerts\\sberp-lan-key.pem",
+        "Kestrel__Endpoints__Lan__Certificate__Path": "..\\..\\DevTools\\Certificates\\sberp-lan.pem",
+        "Kestrel__Endpoints__Lan__Certificate__KeyPath": "..\\..\\DevTools\\Certificates\\sberp-lan-key.pem",
         "Kestrel__Endpoints__LocalHttps__Url": "https://localhost:5200",
         "Kestrel__Endpoints__LocalHttp__Url": "http://localhost:5201"
       },

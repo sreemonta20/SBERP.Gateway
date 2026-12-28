@@ -12,6 +12,10 @@ using System.Threading.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 
+// Passwords and keys for local work: SB.Web\Docs\Secrets\SBERP.Gateway.json (never in Git). Overrides
+// appsettings.json; environment variables, the command line and Key Vault still win.
+builder.Configuration.AddLocalSecrets(builder.Environment.ContentRootPath, "SBERP.Gateway");
+
 // 1. Configuration
 // CreateBuilder already loads appsettings.json, appsettings.{Environment}.json, environment variables
 // and command-line arguments. Only the Ocelot route files are added here; environment variables and
